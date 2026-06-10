@@ -1,0 +1,32 @@
+# LED Name Tag Profile: 44x11 (Winbond CH546)
+
+[device]
+name = "LED Name Tag 44x11"
+vid = 0x0416
+pid = 0x5020
+chip = "Winbond CH546"
+
+[display]
+width = 44
+height = 11
+colors = 1  # monochrome
+
+[protocol]
+packet_size = 64
+endpoint_out = 0x02
+endpoint_in = 0x82
+message_slots = 8
+
+[capabilities]
+brightness_levels = 4  # 0-3
+speed_levels = 8       # 1-8
+modes = [
+    "scroll_left",
+    "scroll_right",
+    "scroll_up",
+    "scroll_down",
+    "static",
+    "flash",
+    "snowflake",
+    "curtain",
+]

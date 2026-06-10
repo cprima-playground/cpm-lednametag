@@ -1,2 +1,2 @@
-# {{REPO_NAME}} package
+# cpm-lednametag package
 __version__ = "0.1.0"
