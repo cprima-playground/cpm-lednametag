@@ -1,3 +1,10 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lednametag"]
+
 [project]
 name = "cpm-lednametag"
 version = "0.1.0"
@@ -6,17 +13,16 @@ requires-python = ">=3.11"
 
 dependencies = [
     "pyusb>=1.2.1",
-    "pydantic>=2.0",
+    "libusb>=1.0.29.post7",
     "typer>=0.9",
-    "fastapi>=0.109",
-    "uvicorn[standard]>=0.27",
 ]
 
 [project.scripts]
-lednametag = "src.cli:app"
+lednametag = "lednametag.cli:app"
 
-[tool.uv]
-dev-dependencies = [
+[dependency-groups]
+dev = [
     "pytest>=8.0",
     "ruff>=0.2",
+    "hatchling>=1.25",
 ]
